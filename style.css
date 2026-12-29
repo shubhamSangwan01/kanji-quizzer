@@ -6,6 +6,10 @@
   --line:#e0d5bd;
 }
 *{box-sizing:border-box}
+/* JLPT exam papers are typeset in Mincho (明朝体) — match it for Japanese text */
+.jp,#promptText,.choice,#promptHint,.missed b,header h1{
+  font-family:"Noto Serif JP","Yu Mincho","YuMincho","Hiragino Mincho ProN",
+  "MS Mincho",serif}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
 main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
