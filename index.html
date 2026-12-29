@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanji Quizzer — personal practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>漢字 Kanji Quizzer</h1>
+    <p class="sub">Personal practice — kanji by JLPT level, hiragana, katakana. 9-answer grid.</p>
+  </header>
+
+  <section id="setup">
+    <h2>1. Choose a set</h2>
+    <div id="sets" class="sets"></div>
+
+    <h2>2. Quiz direction</h2>
+    <div class="row">
+      <label>Show
+        <select id="promptType">
+          <option value="char" selected>Character</option>
+          <option value="meaning">Meaning</option>
+          <option value="reading">Reading</option>
+        </select>
+      </label>
+      <span class="arrow">→</span>
+      <label>Answer with
+        <select id="answerType">
+          <option value="meaning" selected>Meaning</option>
+          <option value="char">Character</option>
+          <option value="reading">Reading</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="includeLower"> Include lower JLPT levels in the set</label>
+    <label class="check"><input type="checkbox" id="requeue" checked> Re-ask missed cards later in the session</label>
+
+    <button id="startBtn" class="primary">Start quiz</button>
+    <button id="resetBtn" class="ghost">Reset saved progress</button>
+    <p id="setupNote" class="note"></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="bar"><div id="progressFill"></div></div>
+    <div class="stats">
+      <span id="statSet"></span>
+      <span id="statCount"></span>
+      <span id="statScore"></span>
+      <span id="statStreak"></span>
+      <button id="quitBtn" class="ghost small">Quit</button>
+    </div>
+    <div id="promptCard">
+      <div id="promptText"></div>
+      <div id="promptHint"></div>
+    </div>
+    <div id="grid"></div>
+    <p class="note">Keys 1–9 answer. Wrong picks stay visible; the correct one is highlighted.</p>
+  </section>
+
+  <section id="done" hidden>
+    <h2>Session complete</h2>
+    <p id="doneSummary"></p>
+    <div id="missedList"></div>
+    <button id="againBtn" class="primary">Go again</button>
+    <button id="homeBtn" class="ghost">Back to setup</button>
+  </section>
+
+  <footer>
+    <p>Kanji data: KANJIDIC via davidluzgouveia/kanji-data (CC BY-SA). Built for personal practice.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
